@@ -212,7 +212,7 @@ content:
             fields:
               - { name: title, label: Title, type: string, required: true }
               - { name: author, label: Author, type: string }
-              - { name: cover, label: Cover, type: image, options: { media: images } }
+              - { name: cover, label: Cover, type: image, options: { media: images, path: assets/img/books } }
               - { name: url, label: Order link, type: string }
       - { name: privacy, label: Privacy policy, type: file, path: pages/privacy.md, fields: *page_fields }
       - { name: terms, label: Terms of service, type: file, path: pages/terms.md, fields: *page_fields }
