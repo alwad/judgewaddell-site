@@ -1,0 +1,19 @@
+---
+layout: default
+title: Contact
+permalink: /contact/
+redirect_from: [/Contact/Home, /contact/home, /contact-us/]
+---
+{% include page-hero.html title="Contact" intro="The fund is managed by The Northern Kentucky Fund of the Greater Cincinnati Foundation." %}
+{% assign people = site.people | sort: "order" %}
+<div class="container page-body">
+  <h2 class="section-heading">Fund contacts</h2>
+  <ul class="people-grid">
+    {% for person in people %}{% if person.position and person.position != "" %}{% include person-card.html person=person show_position=true %}{% endif %}{% endfor %}
+  </ul>
+  <h2 class="section-heading">Advisory Committee</h2>
+  <ul class="people-grid">
+    {% assign committee = site.people | where: "committee", true | sort: "order" %}
+    {% for person in committee %}{% include person-card.html person=person %}{% endfor %}
+  </ul>
+</div>

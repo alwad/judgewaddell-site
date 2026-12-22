@@ -1,0 +1,11 @@
+{% assign s = include.scholar %}
+<a class="scholar-card" href="{{ s.url }}">
+  {% if s.photo and s.photo != "" %}<img class="scholar-card__photo" src="{{ s.photo }}" alt="" loading="lazy">
+  {% else %}<span class="scholar-card__photo scholar-initial" aria-hidden="true">{{ s.name | slice: 0 }}</span>{% endif %}
+  <span class="scholar-card__body">
+    <span class="scholar-card__year">{{ s.year }}</span>
+    <strong class="scholar-card__name">{{ s.name }}</strong>
+    {% if s.sports and s.sports != "" %}<span>{{ s.sports }}</span>{% endif %}
+    {% if s.now and s.now != "" %}<span>{{ s.now }}</span>{% elsif s.college and s.college != "" %}<span>{{ s.college }}</span>{% endif %}
+  </span>
+</a>

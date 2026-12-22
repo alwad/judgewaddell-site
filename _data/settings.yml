@@ -1,0 +1,7 @@
+application:
+  open: true
+  year: 2027
+  deadline: 2027-03-12
+  pdf: /assets/pdf/2027Application.pdf
+donate_url: https://www.gcfdn.org/Waddell
+google_analytics: ""

@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="container post">
+  <header class="post-header">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    <h1>{{ page.title }}</h1>
+  </header>
+  {% if page.image and page.image != "" %}<img class="post-image" src="{{ page.image }}" alt="">{% endif %}
+  <div class="prose">{{ content }}</div>
+  {% if page.link_url and page.link_url != "" %}
+  <p class="post-link"><a href="{{ page.link_url }}" class="btn btn--navy">{{ page.link_label | default: "Read more" }}</a></p>
+  {% endif %}
+  <p class="post-footer"><a href="/news/">&larr; All news</a></p>
+</article>

@@ -1,0 +1,9 @@
+{% assign p = include.person %}
+<li class="person-card">
+  <h3>{{ p.name }}</h3>
+  {% if include.show_position and p.position %}<p class="person-card__position">{{ p.position }}</p>{% endif %}
+  {% if p.organization and p.organization != "" %}<p>{{ p.organization }}</p>{% endif %}
+  {% if p.address and p.address != "" %}<p>{{ p.address | strip | newline_to_br }}</p>{% endif %}
+  {% if p.phone and p.phone != "" %}<p>{{ p.phone }}</p>{% endif %}
+  {% if p.email and p.email != "" %}<p><a href="mailto:{{ p.email }}">{{ p.email }}</a></p>{% endif %}
+</li>

@@ -1,0 +1,4 @@
+{%- assign app = site.data.settings.application -%}
+{%- if app.open -%}
+<div class="deadline-banner"><div class="container">Applications for the {{ app.year }} scholarship are open until {{ app.deadline | date: "%B %-d, %Y" }}. <a href="/scholarship/">See how to apply</a></div></div>
+{%- endif -%}

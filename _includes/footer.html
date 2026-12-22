@@ -1,0 +1,31 @@
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <strong>Judge Waddell Endowed Scholarship Fund</strong>
+      <p>Funding for the scholarships is drawn from the earnings of a permanent endowment built from the contributions of former students, athletes and faculty.</p>
+      <p>The endowment is managed by The Northern Kentucky Fund of the <a href="https://www.gcfdn.org/">Greater Cincinnati Foundation</a>.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/scholarship/">About the scholarship</a></li>
+        <li><a href="/scholars/">Waddell Scholars</a></li>
+        <li><a href="/news/">News</a></li>
+        <li><a href="/donate/">Donate</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="https://hhs.fortthomas.kyschools.us/">Highlands High School</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__people">
+      <h2>Contact the fund</h2>
+      {% assign footer_people = site.people | where: "footer", true | sort: "order" %}
+      {% for person in footer_people %}
+      <p><strong>{{ person.position }}</strong><br>{{ person.name }}{% if person.phone and person.phone != "" %}<br>{{ person.phone }}{% endif %}{% if person.email and person.email != "" %}<br><a href="mailto:{{ person.email }}">{{ person.email }}</a>{% endif %}</p>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>&copy; {{ site.time | date: "%Y" }} Judge Waddell Endowed Scholarship Fund</p>
+    <ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of service</a></li></ul>
+  </div>
+</footer>

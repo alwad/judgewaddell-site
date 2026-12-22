@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{% include page-hero.html title=page.title intro=page.intro %}
+<div class="container page-body{% if page.image or page.sidebar %} page-body--split{% endif %}{% if page.sidebar %} page-body--action{% endif %}">
+  {% assign text = content | strip %}{% if text != "" %}<div class="prose">{{ content }}</div>{% endif %}
+  {% if page.image or page.sidebar %}
+  <aside class="page-aside">
+    {% if page.sidebar == "application" %}{% include application-card.html %}{% endif %}
+    {% if page.sidebar == "donate" %}<a href="{{ site.data.settings.donate_url }}" class="btn btn--gold btn--lg btn--block">Donate online</a>{% endif %}
+    {% if page.image %}
+    <figure>
+      <img src="{{ page.image }}" alt="{{ page.image_caption | default: page.title | escape }}">
+      {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+  </aside>
+  {% endif %}
+  {% if page.books %}
+  <ul class="book-grid">
+    {% for book in page.books %}
+    <li>
+      <a href="{{ book.url }}">
+        {% if book.cover %}<img src="{{ book.cover }}" alt="" loading="lazy">{% endif %}
+        <strong>{{ book.title }}</strong>
+      </a>
+      <span>{{ book.author }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>

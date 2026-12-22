@@ -1,0 +1,81 @@
+---
+layout: default
+---
+{% assign app = site.data.settings.application %}
+<section class="hero">
+  <div class="container">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Highlands High School &middot; Fort Thomas, Kentucky</p>
+      <h1 class="hero__title">{{ page.headline }}<br><em>{{ page.headline_accent }}</em></h1>
+      <p class="hero__subtitle">{{ page.intro }}</p>
+      <div class="hero__actions">
+        {% if app.open and app.pdf %}
+        <a href="{{ app.pdf }}" class="btn btn--gold btn--lg">Download the {{ app.year }} application</a>
+        {% else %}
+        <a href="/scholarship/" class="btn btn--gold btn--lg">About the scholarship</a>
+        {% endif %}
+        <a href="/about/" class="btn btn--outline-gold btn--lg">Meet the Judge</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-about">
+  <div class="container home-about__grid">
+    {% if page.judge_photo %}<div class="home-about__img"><img src="{{ page.judge_photo }}" alt="Ewell E. “Judge” Waddell"></div>{% endif %}
+    <div class="prose">
+      <h2>{{ page.judge_heading }}</h2>
+      {{ page.judge_text | markdownify }}
+      <a href="/about/" class="btn btn--navy">Read his story</a>
+    </div>
+  </div>
+</section>
+
+<section class="home-scholars">
+  <div class="container">
+    <div class="section-header">
+      <h2>Recent Waddell Scholars</h2>
+    </div>
+    <div class="scholars-grid scholars-grid--four">
+      {% assign recent = site.scholars | sort: "name" | sort: "year" | reverse %}
+      {% for scholar in recent limit: 4 %}{% include scholar-card.html scholar=scholar %}{% endfor %}
+    </div>
+    <p class="section-more"><a href="/scholars/" class="btn btn--outline-gold">Meet all the scholars</a></p>
+  </div>
+</section>
+
+<section class="home-news">
+  <div class="container home-news__grid">
+    <div>
+      <h2>Latest news</h2>
+      <ul class="post-list">
+        {% for post in site.posts limit: 3 %}{% include post-item.html post=post words=26 %}{% endfor %}
+      </ul>
+      <p class="section-more"><a href="/news/" class="btn btn--outline">All news</a></p>
+    </div>
+    <div class="rice-panel prose">
+      <h2>{{ page.rice_heading }}</h2>
+      {{ page.rice_text | markdownify }}
+      <a href="/about/rice-letter/" class="btn btn--outline">Read his letter about the fund</a>
+    </div>
+  </div>
+</section>
+
+<section class="home-donate">
+  <div class="container home-donate__inner">
+    <h2>{{ page.donate_heading }}</h2>
+    <p>{{ page.donate_text }}</p>
+    <a href="/donate/" class="btn btn--navy btn--lg">Donate to the fund</a>
+  </div>
+</section>
+
+<section class="partners">
+  <div class="container">
+    <h2 class="partners__title">In association with</h2>
+    <div class="partners__logos">
+      <a href="https://www.gcfdn.org/"><img src="/assets/img/partners/gcf.png" alt="Greater Cincinnati Foundation"></a>
+      <a href="https://hhs.fortthomas.kyschools.us/"><img src="/assets/img/partners/highlands.png" alt="Highlands High School"></a>
+      <img src="/assets/img/partners/fort-thomas-schools.png" alt="Fort Thomas Independent Schools">
+    </div>
+  </div>
+</section>

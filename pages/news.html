@@ -1,0 +1,12 @@
+---
+layout: default
+title: News
+permalink: /news/
+redirect_from: [/News]
+---
+{% include page-hero.html title="News" %}
+<div class="container page-body">
+  <ul class="post-list">
+    {% for post in site.posts %}{% include post-item.html post=post words=45 %}{% endfor %}
+  </ul>
+</div>

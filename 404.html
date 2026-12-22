@@ -1,0 +1,35 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+sitemap: false
+---
+{% include page-hero.html title="Page not found" intro="That page may have moved when the site was rebuilt." %}
+<div class="container page-body prose">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/scholarship/">Scholarship and application</a></li>
+    <li><a href="/scholars/">Waddell Scholars</a></li>
+    <li><a href="/news/">News</a></li>
+    <li><a href="/donate/">Donate</a></li>
+    <li><a href="/contact/">Contact</a></li>
+  </ul>
+</div>
+<script>
+  // Sends visitors from old judgewaddell.org addresses to the matching new page, whatever the capitalization.
+  (function () {
+    var base = {{ site.baseurl | default: "" | jsonify }};
+    var path = location.pathname.slice(base.length).replace(/\/$/, '');
+    var key = path.toLowerCase();
+    var moved = {
+      '/about/thejudge': '/about/', '/about/scholarship': '/scholarship/', '/about/gallery': '/gallery/',
+      '/about/halloffamegallery': '/gallery/hall-of-fame-2016/', '/about/donate': '/donate/', '/about/books': '/books/',
+      '/about/riceletter': '/about/rice-letter/', '/contact/home': '/contact/', '/privacy/policy': '/privacy/',
+      '/terms/policy': '/terms/', '/home/video': '/news/hall-of-fame-video/', '/index.html': '/',
+      '/news': '/news/', '/scholars': '/scholars/', '/donate': '/donate/', '/scholarship': '/scholarship/'
+    };
+    var to = moved[key];
+    if (!to && key.indexOf('/content/pdf/') === 0) to = '/assets/pdf/' + path.slice('/content/pdf/'.length);
+    if (to && to !== location.pathname.slice(base.length)) location.replace(base + to);
+  })();
+</script>

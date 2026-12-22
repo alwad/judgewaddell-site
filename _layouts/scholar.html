@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article>
+  <header class="page-hero">
+    <div class="container scholar-hero">
+      {% if page.photo and page.photo != "" %}<img class="scholar-hero__photo" src="{{ page.photo }}" alt="{{ page.name | escape }}">
+      {% else %}<span class="scholar-hero__photo scholar-initial" aria-hidden="true">{{ page.name | slice: 0 }}</span>{% endif %}
+      <div>
+        <p class="scholar-hero__year">{{ page.year }} Waddell Scholar</p>
+        <h1>{{ page.name }}</h1>
+      </div>
+    </div>
+  </header>
+  <div class="container page-body page-body--split">
+    <div class="prose">{{ content }}</div>
+    <aside class="page-aside">
+      <dl class="facts">
+        {% if page.sports and page.sports != "" %}<dt>Sports</dt><dd>{{ page.sports }}</dd>{% endif %}
+        {% if page.college and page.college != "" %}<dt>College</dt><dd>{{ page.college }}</dd>{% endif %}
+        {% if page.now and page.now != "" %}<dt>Now</dt><dd>{{ page.now }}</dd>{% endif %}
+      </dl>
+      <p><a href="/scholars/">&larr; All scholars</a></p>
+    </aside>
+  </div>
+</article>

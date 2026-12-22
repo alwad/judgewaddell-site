@@ -1,0 +1,49 @@
+# Site-wide build settings. Day-to-day content is edited in Pages CMS, not here.
+title: Judge Waddell Endowed Scholarship Fund
+description: >-
+  The Judge Waddell Endowed Scholarship Fund supports Highlands High School student-athletes
+  who demonstrate athleticism, character and intellect, and intend to pursue a career in education.
+lang: en-US
+
+# The deploy workflow fills in the real address automatically,
+# for both the github.io preview address and a custom domain.
+url: "https://www.judgewaddell.org"
+baseurl: ""
+
+timezone: America/New_York
+markdown: kramdown
+future: true # posts dated ahead of today still appear
+permalink: /news/:title/
+
+collections:
+  scholars:
+    output: true
+    permalink: /scholars/:name/
+  albums:
+    output: true
+    permalink: /gallery/:name/
+  people:
+    output: false
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: scholars }
+    values: { layout: scholar }
+  - scope: { path: "", type: albums }
+    values: { layout: album }
+  - scope: { path: pages }
+    values: { layout: page }
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - EDITING-GUIDE.md
+  - vendor

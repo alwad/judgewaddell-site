@@ -1,0 +1,13 @@
+---
+layout: default
+title: Meet the Waddell Scholars
+permalink: /scholars/
+redirect_from: [/Scholars]
+---
+{% include page-hero.html title=page.title intro="Waddell Scholars are chosen from the senior class at Highlands based on academics, team athletics, character and a sincere interest in teaching and coaching." %}
+<div class="container page-body">
+  <div class="scholars-grid">
+    {% assign years = site.scholars | sort: "name" | group_by: "year" | sort: "name" | reverse %}
+    {% for year in years %}{% for scholar in year.items %}{% include scholar-card.html scholar=scholar %}{% endfor %}{% endfor %}
+  </div>
+</div>

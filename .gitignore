@@ -1,0 +1,6 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+_config.deploy.yml
+Gemfile.lock
+vendor/

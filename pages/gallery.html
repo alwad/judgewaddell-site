@@ -1,0 +1,19 @@
+---
+layout: default
+title: Gallery
+permalink: /gallery/
+redirect_from: [/About/Gallery, /about/gallery]
+---
+{% include page-hero.html title="Gallery" intro="Highlander yearbook pages from Judge Waddell’s years at Highlands, and photographs from fund events." %}
+<div class="container page-body">
+  <div class="album-grid">
+    {% assign albums = site.albums | sort: "year" | reverse %}
+    {% for album in albums %}
+    <a class="album-card" href="{{ album.url }}">
+      <img src="{{ album.photos | first }}" alt="" loading="lazy">
+      <strong>{{ album.title }}</strong>
+      <span>{{ album.photos.size }} photo{% if album.photos.size != 1 %}s{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+</div>

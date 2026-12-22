@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% include page-hero.html title=page.title %}
+<div class="container page-body">
+  {% assign text = content | strip %}{% if text != "" %}<div class="prose album-text">{{ content }}</div>{% endif %}
+  <div class="photo-grid">
+    {% for photo in page.photos %}
+    <a href="{{ photo }}" data-photo><img src="{{ photo }}" alt="{{ page.title | escape }}, photo {{ forloop.index }} of {{ page.photos.size }}" loading="lazy"></a>
+    {% endfor %}
+  </div>
+  <p class="section-more"><a href="/gallery/">&larr; All albums</a></p>
+</div>
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button type="button" class="lightbox__close" data-close aria-label="Close">&times;</button>
+  <img alt="">
+  <p></p>
+  <button type="button" class="lightbox__prev" data-step="-1" aria-label="Previous photo">&larr;</button>
+  <button type="button" class="lightbox__next" data-step="1" aria-label="Next photo">&rarr;</button>
+</dialog>

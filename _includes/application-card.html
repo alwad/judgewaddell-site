@@ -1,0 +1,11 @@
+{% assign app = site.data.settings.application %}
+<div class="application-card">
+  <h2>{{ app.year }} application</h2>
+  {% if app.open %}
+  <p>Deadline: <strong>{{ app.deadline | date: "%B %-d, %Y" }}</strong></p>
+  <p>Open to graduating senior student-athletes at Highlands High School. Return the completed form to the Counseling Office.</p>
+  {% if app.pdf %}<a href="{{ app.pdf }}" class="btn btn--gold btn--block">Download the application (PDF)</a>{% endif %}
+  {% else %}
+  <p>Applications are closed. The deadline was {{ app.deadline | date: "%B %-d, %Y" }}.</p>
+  {% endif %}
+</div>
