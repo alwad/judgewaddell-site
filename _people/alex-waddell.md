@@ -2,7 +2,7 @@
 name: Alex Waddell
 position: Webmaster
 committee: false
-footer: false
+footer: true
 organization: ""
 address: ""
 email: alex@codestrike.com
